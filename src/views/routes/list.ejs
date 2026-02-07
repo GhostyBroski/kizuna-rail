@@ -1,22 +1,30 @@
 <%- include('../partials/header') %>
 <h1><%- title %></h1>
 
-<div id="filters">
-    Search by Region:
-    <select id="region-filter">
-        <option value="all">All Regions</option>
-        <% regions.forEach((region) => { %>
-            <option value="<%= region %>" <%= query.region === region ? 'selected' : '' %>><%= region.charAt(0).toUpperCase() + region.slice(1) %></option>
-        <% }); %>
-    </select>
+<div id="filters" class="columns two">
+    <div class="filter-group">
+        <label for="region-filter">Search by Region:</label>
+        <select id="region-filter">
+            <option value="all">All Regions</option>
+            <% regions.forEach((region) => { %>
+                <option value="<%= region %>" <%= query.region === region ? 'selected' : '' %>>
+                    <%= region.charAt(0).toUpperCase() + region.slice(1) %>
+                </option>
+            <% }); %>
+        </select>
+    </div>
 
-    Search by Season:
-    <select id="season-filter">
-        <option value="all">Any Season</option>
-        <% seasons.forEach((season) => { %>
-            <option value="<%= season %>" <%= query.season === season ? 'selected' : '' %>><%= season.charAt(0).toUpperCase() + season.slice(1) %></option>
-        <% }); %>
-    </select>
+    <div class="filter-group" style="text-align: right;">
+        <label for="season-filter">Search by Season:</label>
+        <select id="season-filter">
+            <option value="all">Any Season</option>
+            <% seasons.forEach((season) => { %>
+                <option value="<%= season %>" <%= query.season === season ? 'selected' : '' %>>
+                    <%= season.charAt(0).toUpperCase() + season.slice(1) %>
+                </option>
+            <% }); %>
+        </select>
+    </div>
 </div>
 
 <div class="routes-grid">
@@ -75,5 +83,27 @@
         </div>
     <% }); %>
 </div>
+
+<script>
+    const regionFilter = document.getElementById('region-filter');
+    const seasonFilter = document.getElementById('season-filter');
+
+    function updateUrl() {
+        const params = new URLSearchParams();
+        
+        if (regionFilter.value !== 'all') {
+            params.set('region', regionFilter.value);
+        }
+        if (seasonFilter.value !== 'all') {
+            params.set('season', seasonFilter.value);
+        }
+
+        // Redirect with the new query string
+        window.location.href = window.location.pathname + (params.toString() ? '?' + params.toString() : '');
+    }
+
+    regionFilter.addEventListener('change', updateUrl);
+    seasonFilter.addEventListener('change', updateUrl);
+</script>
 
 <%- include('../partials/footer') %>

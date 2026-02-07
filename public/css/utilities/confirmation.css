@@ -406,14 +406,72 @@ article.confirmation-page {
 }
 
 @media print {
-    article.confirmation-page {
-        .confirmation-actions {
-            display: none;
-        }
+    /* 1. Hide Global Web UI and Non-Essential Sections */
+    header, 
+    footer, 
+    nav, 
+    .success-icon, 
+    .confirmation-actions,
+    .next-steps,      /* Hiding the "What's Next" section */
+    .important-info   /* Hiding the "Important Information" section */ {
+        display: none !important;
+    }
 
-        .confirmation-header {
-            background-color: white;
-            border: 2px solid var(--clr-primary);
-        }
+    /* 2. Reset Container */
+    article.confirmation-page {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* 3. Confirmation Header */
+    /* Keeping this at a normal size but removing the colored background */
+    article.confirmation-page .confirmation-header {
+        background-color: transparent !important;
+        border: 2px solid #000 !important;
+        padding: var(--space-xl) !important;
+        margin-bottom: var(--space-xl) !important;
+        border-radius: var(--radius-md) !important;
+    }
+
+    /* 4. Booking Details Grid */
+    /* Keeping the desktop-style 4-column layout for paper width */
+    .details-grid {
+        display: grid !important;
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: var(--space-md) !important;
+    }
+
+    .detail-card {
+        box-shadow: none !important;
+        border: 1px solid var(--clr-border) !important;
+    }
+
+    /* 5. Passenger Information */
+    /* Maintain normal sizes, but ensure cards don't split across pages */
+    .passenger-info-card {
+        box-shadow: none !important;
+        border: 1px solid var(--clr-border) !important;
+        page-break-inside: avoid !important;
+        margin-bottom: var(--space-md) !important;
+    }
+
+    .passenger-details {
+        /* Optional: Keep them horizontal on print to save space without shrinking */
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: space-between !important;
+    }
+
+    /* 6. Typography */
+    /* Ensuring text is black and standard sizes are preserved */
+    body {
+        color: #000 !important;
+        background: #fff !important;
+        font-size: var(--font-size-md) !important;
+    }
+
+    .reference-number {
+        color: #000 !important;
     }
 }
